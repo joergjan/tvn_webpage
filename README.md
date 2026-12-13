@@ -16,7 +16,7 @@ https://sanity-template-sveltekit-clean.sanity.build
 
 ## Getting Started
 
-Use Node.js 22.17 or newer for both the SvelteKit app and Sanity Studio.
+Use Node.js 24 for the SvelteKit app; Sanity Studio requires Node.js 22.17 or newer.
 Use pnpm 11.11.0 for installing dependencies; the version is pinned in the root `package.json`.
 
 ### Install the template
@@ -77,10 +77,12 @@ You have the freedom to deploy your SvelteKit app to your hosting provider of ch
 
 1. Create a GitHub repository from this project. [Learn more](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
 2. Create a new Vercel project and connect it to your Github repository.
-3. Set the `Root Directory` to your SvelteKit app and enable **Include files outside the root directory in the Build Step** so the workspace lockfile and configuration are available.
+3. Set the `Root Directory` to `sveltekit-app` and enable **Include files outside the root directory in the Build Step**. This is required to access the root `pnpm-lock.yaml`, workspace configuration, and patches during installation.
 4. Configure your Environment Variables.
 5. Add the environment variable `ENABLE_EXPERIMENTAL_COREPACK=1` so Vercel uses the pinned pnpm version.
-6. Deploy with the install command in `sveltekit-app/vercel.json`, which uses the workspace's frozen lockfile instead of npm.
+6. Deploy with the install command in `sveltekit-app/vercel.json`, which runs from the workspace root and uses its frozen lockfile. If a custom Install Command is set in the Vercel project settings, clear it so that it does not override this command.
+
+The app's `engines.node` selects Node.js 24 for Vercel builds. The Vercel adapter separately configures Node.js 22 for the deployed functions.
 
 #### 3. Invite a collaborator
 
