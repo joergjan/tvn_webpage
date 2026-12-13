@@ -3,10 +3,33 @@ packages:
   - 'studio'
 allowBuilds:
   esbuild: true
+minimumReleaseAgeExclude:
+  - minimatch@11.0.1 || 11.0.8
+  - tar@7.5.3 || 7.5.4 || 7.5.7 || 7.5.8 || 7.5.10 || 7.5.11 || 7.5.16 || 7.5.17 || 7.5.18 || 7.5.19 || 7.5.21 || 7.5.24 || 8.0.0 || 8.0.2
+  - glob@14.0.6
 overrides:
-  '@typescript-eslint/typescript-estree>minimatch@9.0.3': ^9.0.9
   '@vercel/frameworks>js-yaml': ^3.15.2
   '@vercel/frameworks>smol-toml': ^1.9.1
+  glob@<=14.0.5: ^14.0.6
+  minimatch: ^11.0.12
+  tar@<7.5.7: ^7.5.7
+  tar@<7.5.8: ^7.5.8
+  tar@<8.0.0: ^8.0.0
+  tar@<8.0.2: ^8.0.2
+  tar@<=7.5.10: ^7.5.11
+  tar@<=7.5.15: ^7.5.16
+  tar@<=7.5.16: ^7.5.17
+  tar@<=7.5.17: ^7.5.18
+  tar@<=7.5.18: ^7.5.19
+  tar@<=7.5.2: ^7.5.3
+  tar@<=7.5.20: ^7.5.21
+  tar@<=7.5.3: ^7.5.4
+  tar@<=7.5.9: ^7.5.10
+  tar@>=7.0.0 <7.5.24: ^7.5.24
+  tar@>=7.0.0 <8.0.0: ^8.0.0
+  tar@>=7.5.0 <8.0.0: ^8.0.0
+  tar@>=7.5.22 <8.0.0: ^8.0.0
+  tar@>=7.5.5 <8.0.0: ^8.0.0
 patchedDependencies:
   # SvelteKit 3.3.1 uses an unsupported Node.js styleText color in its build logger.
   '@sveltejs/kit@3.3.1': patches/@sveltejs__kit@3.3.1.patch
