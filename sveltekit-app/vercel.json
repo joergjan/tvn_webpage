@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "pnpm --dir .. install --frozen-lockfile"
+  "installCommand": "pnpm --filter sveltekit-app... install --frozen-lockfile --prod=false && pnpm --filter sveltekit-app exec vite --version"
 }

@@ -80,7 +80,7 @@ You have the freedom to deploy your SvelteKit app to your hosting provider of ch
 3. Set the `Root Directory` to `sveltekit-app` and enable **Include files outside the root directory in the Build Step**. This is required to access the root `pnpm-lock.yaml`, workspace configuration, and patches during installation.
 4. Configure your Environment Variables.
 5. Add the environment variable `ENABLE_EXPERIMENTAL_COREPACK=1` so Vercel uses the pinned pnpm version.
-6. Deploy with the install command in `sveltekit-app/vercel.json`, which runs from the workspace root and uses its frozen lockfile. If a custom Install Command is set in the Vercel project settings, clear it so that it does not override this command.
+6. Deploy with the install command in `sveltekit-app/vercel.json`, which requires the workspace root and its frozen lockfile, installs development dependencies, and verifies that Vite is available. If a custom Install Command is set in the Vercel project settings, clear it so that it does not override this command.
 
 The app's `engines.node` selects Node.js 24 for Vercel builds. The Vercel adapter separately configures Node.js 22 for the deployed functions.
 
