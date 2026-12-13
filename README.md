@@ -16,6 +16,8 @@ https://sanity-template-sveltekit-clean.sanity.build
 
 ## Getting Started
 
+Use Node.js 22.17 or newer and pnpm 10.34.10. The Vercel adapter targets Node.js 24.
+
 ### Install the template
 
 #### 1. Initialize template with Sanity CLI
@@ -74,8 +76,9 @@ You have the freedom to deploy your SvelteKit app to your hosting provider of ch
 
 1. Create a GitHub repository from this project. [Learn more](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
 2. Create a new Vercel project and connect it to your Github repository.
-3. Set the `Root Directory` to your SvelteKit app.
+3. Set the `Root Directory` to `sveltekit-app` and enable **Include files outside the root directory in the Build Step** so Vercel can access the workspace lockfile, configuration, and patches.
 4. Configure your Environment Variables.
+5. Set `ENABLE_EXPERIMENTAL_COREPACK=1` so Vercel uses the pnpm version pinned in the root `package.json`. Remove any previously configured Install Command and Build Command overrides to use Vercel's defaults.
 
 #### 3. Invite a collaborator
 
